@@ -9,7 +9,23 @@ const games = [
   { id: 3, name: "Rock Paper Scissors", minPlayers: 1, maxPlayers: 4 },
   { id: 4, name: "Memory Match", minPlayers: 1, maxPlayers: 4 },
   { id: 5, name: "Hangman", minPlayers: 1, maxPlayers: 4 },
-];
+]
+const { createGame, makeMove } = require("./games/tictactoe");
+
+let ticTacToe = createGame();
+
+app.get("/api/tictactoe", (req, res) => {
+  res.json(ticTacToe);
+});
+
+app.post("/api/tictactoe/move", express.json(), (req, res) => {
+  const result = makeMove(ticTacToe, Number(req.body.position));
+  if (!result.ok) {
+    return res.status(400).json(result);
+  }
+  res.json(result.state);
+}); 
+;
 
 app.get("/", (req, res) => {
   res.send("Game Arcade server is running");
